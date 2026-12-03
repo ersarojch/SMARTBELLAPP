@@ -1,0 +1,22 @@
+name: smart-bell-app
+
+services:
+  flutter:
+    # Flutter 3.22.1, linux/amd64. Pinning the digest makes the toolchain reproducible.
+    image: ghcr.io/cirruslabs/flutter:3.22.1@sha256:62b692583d8dada8d68dbc996c5e98fd397a5f3263f4149fde95cad749ba416b
+    platform: linux/amd64
+    working_dir: /workspace
+    init: true
+    entrypoint: ["/usr/local/bin/smart-bell-flutter-entrypoint"]
+    environment:
+      HOME: /workspace/.docker-cache/home
+      PUB_CACHE: /workspace/.docker-cache/pub
+      GRADLE_USER_HOME: /workspace/.docker-cache/gradle
+      FLUTTER_SUPPRESS_ANALYTICS: "true"
+      LOCAL_UID: "${LOCAL_UID:-1000}"
+      LOCAL_GID: "${LOCAL_GID:-1000}"
+    volumes:
+      - .:/workspace
+      - ./docker/flutter-entrypoint:/usr/local/bin/smart-bell-flutter-entrypoint:ro
+      - ./.docker-cache/android-sdk/build-tools/30.0.3:/opt/android-sdk-linux/build-tools/30.0.3
+    command: ["flutter", "--version"]

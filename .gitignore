@@ -1,0 +1,46 @@
+# Docker-hosted Flutter caches
+.docker-cache/
+
+# Flutter/Dart/Pub
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+artifacts/
+*.apk
+
+# Android build-local files
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+
+# Editors and operating systems
+.idea/
+*.iml
+*.swp
+.DS_Store
+
+# Logs
+*.log
+
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets/
+
+# Android debugging credentials
+.android/
+adbkey
+adbkey.pub
+
+# Local Docker configuration
+docker-compose.override.yml
+compose.override.yaml

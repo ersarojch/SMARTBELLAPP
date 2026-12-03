@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+set -eu
+
+host_user_id="$(id -u)"
+host_group_id="$(id -g)"
+
+exec env \
+  LOCAL_UID="${host_user_id}" \
+  LOCAL_GID="${host_group_id}" \
+  docker compose run --rm --no-deps flutter flutter "$@"

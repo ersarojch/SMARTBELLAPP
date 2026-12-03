@@ -1,0 +1,18 @@
+#!/bin/sh
+set -u
+
+case "${LOCAL_UID}:${LOCAL_GID}" in
+  *[!0-9:]* | :* | *:)
+    echo "LOCAL_UID and LOCAL_GID must be numeric." >&2
+    exit 2
+    ;;
+esac
+
+command_status=0
+"$@" || command_status=$?
+
+# The image's Flutter SDK must run as root, but everything in the bind-mounted
+# project is handed back to the invoking Ubuntu user after each command.
+chown -R "${LOCAL_UID}:${LOCAL_GID}" /workspace
+
+exit "${command_status}"
